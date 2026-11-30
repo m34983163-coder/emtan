@@ -1,0 +1,588 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>امتحان التاريخ الشامل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: one question per screen, sticky timer bar, numbered navigator below the card; start, exam and result are three states of one page. */
+:root{
+  --bg:#f2f6f5; --surface:#ffffff; --surface-2:#e9f0ef; --fg:#10242b; --muted:#566b72; --line:#d6e1e0;
+  --primary:#0d4f5c; --on-primary:#ffffff; --primary-soft:#dcecee;
+  --gold:#b8861f; --gold-soft:#f6ecd2;
+  --ok:#1b7447; --ok-soft:#dff2e7; --bad:#ae3b33; --bad-soft:#f8e1de; --warn:#b36a00;
+  --font-body:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --font-display:'Reem Kufi','Cairo',Tahoma,sans-serif;
+  --font-name:'Amiri','Times New Roman',serif;
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a181d; --surface:#11262d; --surface-2:#18323a; --fg:#e7f0ef; --muted:#97aeb1; --line:#25444c;
+    --primary:#3bb3c3; --on-primary:#06242a; --primary-soft:#173a43;
+    --gold:#e2b84f; --gold-soft:#2f2a18;
+    --ok:#52c887; --ok-soft:#14332a; --bad:#f0857d; --bad-soft:#3a1f1d; --warn:#f0b04a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a181d; --surface:#11262d; --surface-2:#18323a; --fg:#e7f0ef; --muted:#97aeb1; --line:#25444c;
+  --primary:#3bb3c3; --on-primary:#06242a; --primary-soft:#173a43;
+  --gold:#e2b84f; --gold-soft:#2f2a18;
+  --ok:#52c887; --ok-soft:#14332a; --bad:#f0857d; --bad-soft:#3a1f1d; --warn:#f0b04a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.75;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:880px;margin:0 auto}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+
+/* start */
+.hero{margin-top:20px;border-radius:24px;padding:36px 28px;color:#f2f8f7;position:relative;overflow:hidden;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E"),
+   linear-gradient(140deg,#0b3b46 0%,#0d5360 55%,#12707a 100%);}
+.hero .tag{display:inline-block;font-size:13px;letter-spacing:.06em;color:#f1d58a;border:1px solid #f1d58a66;border-radius:99px;padding:2px 14px}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,6vw,46px);line-height:1.25;margin:14px 0 8px;text-wrap:balance}
+.hero p{margin:0;color:#cfe3e4;max-width:56ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.fact{background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:12px 10px;text-align:center;min-width:0}
+.fact b{display:block;font-size:26px;font-family:var(--font-display);color:#f1d58a;line-height:1.2;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:#cfe3e4}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:18px}
+.panel h2{margin:0 0 14px;font-size:19px;font-family:var(--font-display);font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{min-width:0}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.field input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
+.field input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-soft)}
+.err{color:var(--bad);font-size:14px;min-height:22px;margin:10px 0 0}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:15px}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rules svg{flex:none;margin-top:6px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 24px;font-size:16px;font-weight:700;cursor:pointer;background:var(--primary);color:var(--on-primary);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#201700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{padding:14px 34px;font-size:18px;margin-top:16px}
+
+/* exam bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.bar-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.who{flex:1;min-width:0;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who b{color:var(--fg)}
+.timer{display:flex;align-items:center;gap:8px;background:var(--primary);color:var(--on-primary);padding:6px 16px;border-radius:99px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;direction:ltr;transition:background .3s}
+.timer.warn{background:var(--warn);color:#1b1100}
+.timer.crit{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.prog{height:6px;background:var(--surface-2);border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .25s}
+.count{font-size:13px;color:var(--muted);margin-top:4px}
+
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.pill{background:var(--primary-soft);color:var(--primary);font-weight:700;border-radius:99px;padding:2px 14px;font-size:14px}
+.qtext{font-size:clamp(18px,3.4vw,22px);font-weight:700;line-height:1.7;margin:0 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--primary)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .l{flex:none;width:32px;height:32px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.opt .t{padding-top:2px;min-width:0}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt:has(input:checked) .l{background:var(--primary);color:var(--on-primary)}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.essay-box{width:100%;min-height:200px;resize:vertical;font:inherit;line-height:1.9;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.essay-box:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-soft)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav-title{font-size:14px;font-weight:700;color:var(--muted);margin:22px 0 8px}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.nav button{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.nav button.done{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.nav button.cur{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.nav button.essay{border-style:dashed}
+
+.overlay{position:fixed;inset:0;background:#04121699;z-index:50;display:grid;place-items:center;padding:20px}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:420px;width:100%}
+.modal h3{margin:0 0 8px;font-family:var(--font-display);font-size:22px}
+.modal p{margin:0 0 18px;color:var(--muted)}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* result */
+.score-card{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:20px}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-family:var(--font-display);font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ring .c span{font-size:13px;color:var(--muted)}
+.score-card h2{margin:0 0 6px;font-family:var(--font-display);font-size:clamp(24px,5vw,32px)}
+.score-card p{margin:0;color:var(--muted)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stat{border-radius:99px;padding:3px 14px;font-size:14px;font-weight:700}
+.stat.ok{background:var(--ok-soft);color:var(--ok)}
+.stat.bad{background:var(--bad-soft);color:var(--bad)}
+.stat.mid{background:var(--surface-2);color:var(--muted)}
+.honors{display:grid;gap:24px;margin-top:24px}
+.honor-title{font-family:var(--font-display);font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.honor-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.shield-stage{display:grid;place-items:center;padding:34px 16px;border-radius:24px;color:#f2f8f7;
+  background:radial-gradient(circle at 50% 30%,#14606d 0%,#0a2d36 70%)}
+.shield-stage svg{width:min(340px,100%);height:auto;filter:drop-shadow(0 18px 24px #00000066)}
+.shield-stage .cap{margin:12px 0 0;color:#cfe3e4;font-size:14px;text-align:center}
+
+.cert{background:#fbf6e8;color:#1c2b30;border-radius:6px;padding:14px;box-shadow:0 14px 34px #00000030}
+.cert-in{border:3px solid #b8861f;padding:8px}
+.cert-in2{border:1px solid #b8861f;padding:30px 22px;text-align:center;position:relative;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23b8861f' stroke-opacity='.10'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E")}
+.cert .crest{width:64px;height:64px;margin:0 auto 6px}
+.cert .kicker{letter-spacing:.2em;font-size:13px;color:#8a6414;font-weight:700}
+.cert h2{font-family:var(--font-display);font-size:clamp(30px,7vw,46px);margin:2px 0 10px;color:#0d4f5c;font-weight:700;line-height:1.3}
+.cert .small{font-size:16px;color:#4b5b60;margin:0}
+.cert .nm{font-family:var(--font-name);font-weight:700;font-size:clamp(32px,8vw,54px);color:#142a33;margin:6px auto 4px;line-height:1.35;max-width:100%;overflow-wrap:anywhere;border-bottom:2px solid #b8861f;display:inline-block;padding:0 22px}
+.cert .body{max-width:52ch;margin:14px auto 0;font-size:17px;color:#2e3f45}
+.cert .row{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:#4b5b60}
+.cert .row b{display:block;font-size:18px;color:#142a33;font-variant-numeric:tabular-nums}
+.seal{width:84px;height:84px;margin:18px auto 0}
+
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+.review-head h2{margin:0;font-family:var(--font-display);font-size:22px}
+.seg{display:flex;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:5px 16px;cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ritem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;border-inline-start:5px solid var(--line)}
+.ritem.ok{border-inline-start-color:var(--ok)}
+.ritem.bad{border-inline-start-color:var(--bad)}
+.ritem .q{font-weight:700;margin:0 0 6px}
+.ritem .a{font-size:15px;margin:2px 0}
+.ritem .a.g{color:var(--ok);font-weight:700}
+.ritem .a.r{color:var(--bad)}
+.essay-ans{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:15px;color:var(--fg)}
+.sec-title{font-family:var(--font-display);font-size:22px;margin:30px 0 4px}
+.sec-note{color:var(--muted);margin:0 0 6px;font-size:15px}
+.eitem{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.ehead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.eq{font-weight:700;margin:0;flex:1 1 260px;min-width:0}
+.badge{border-radius:99px;padding:2px 14px;font-size:14px;font-weight:800;white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.part{background:var(--gold-soft);color:var(--gold)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.chk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.chk li{display:flex;gap:8px}
+.chk li::before{content:"✓";color:var(--ok);font-weight:800}
+.chk li.no{color:var(--muted)}
+.chk li.no::before{content:"–";color:var(--bad)}
+details.model summary{cursor:pointer;font-weight:700;color:var(--primary);margin-top:12px}
+.model-text{background:var(--primary-soft);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:15px;line-height:1.9}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
+
+@media (max-width:620px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fields{grid-template-columns:1fr}
+  .hero{padding:28px 20px}
+  .score-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .stats{justify-content:center}
+  .qcard{padding:18px}
+  .pager .btn{flex:1;padding-inline:12px}
+  .cert-in2{padding:24px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <header class="hero">
+    <span class="tag">الصف الثاني الثانوي</span>
+    <h1>امتحان التاريخ الشامل</h1>
+    <p>مصر من الولاية التابعة إلى مركز القيادة، العواصم الإسلامية، الأزهر، النيل والموقع الجغرافي، وما بينها من الأحداث والتحولات.</p>
+    <div class="facts">
+      <div class="fact"><b>٦٥</b><span>سؤال اختيار من متعدد</span></div>
+      <div class="fact"><b>٣</b><span>أسئلة مقالية</span></div>
+      <div class="fact"><b>٣٠</b><span>دقيقة</span></div>
+      <div class="fact"><b>٦٠+</b><span>للحصول على الشهادة</span></div>
+    </div>
+  </header>
+
+  <div class="panel">
+    <h2>بيانات الطالب</h2>
+    <div class="fields">
+      <div class="field"><label for="student">الاسم بالكامل *</label><input id="student" maxlength="50" autocomplete="name" placeholder="اكتب اسمك كما سيظهر على الشهادة"></div>
+      <div class="field"><label for="grade">الصف *</label><input id="grade" maxlength="40" value="الصف الثاني الثانوي"></div>
+      <div class="field"><label for="school">المدرسة (اختياري)</label><input id="school" maxlength="60" placeholder="اسم المدرسة"></div>
+      <div class="field"><label for="classroom">الفصل (اختياري)</label><input id="classroom" maxlength="30" placeholder="الفصل"></div>
+    </div>
+    <p class="err" id="startErr" role="alert"></p>
+  </div>
+
+  <div class="panel">
+    <h2>قبل أن تبدأ</h2>
+    <ul class="rules">
+      <li><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z" fill="currentColor"/></svg><span>يبدأ العد التنازلي بمجرد الضغط على «ابدأ الامتحان»، ويُسلَّم الامتحان تلقائيًا عند انتهاء الثلاثين دقيقة.</span></li>
+      <li><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z" fill="currentColor"/></svg><span>يمكنك التنقل بين الأسئلة وتغيير إجابتك في أي وقت قبل التسليم.</span></li>
+      <li><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z" fill="currentColor"/></svg><span>إذا حصلت على أكثر من ٦٠ درجة من ٦٥ تحصل على شهادة تقدير باسمك.</span></li>
+      <li><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z" fill="currentColor"/></svg><span>وإذا أغلقت الامتحان بالدرجة الكاملة ٦٥ من ٦٥ تحصل على درع التفوق ووسام الشرف.</span></li>
+      <li><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z" fill="currentColor"/></svg><span>الأسئلة المقالية تُصحَّح تلقائيًا بمقارنة إجابتك بالحل النموذجي: إذا غطّت إجابتك معظم الأفكار الرئيسية بصياغتك تُعد صحيحة، ويظهر لك الحل النموذجي بعد التسليم.</span></li>
+    </ul>
+    <button class="btn big" id="startBtn" type="button">ابدأ الامتحان</button>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="hidden">
+  <div class="bar">
+    <div class="bar-row">
+      <div class="who" id="who"></div>
+      <div class="timer" id="timer" role="timer" aria-live="off">30:00</div>
+      <button class="btn ghost" id="finishBtn" type="button" style="padding:7px 18px;font-size:15px">تسليم</button>
+    </div>
+    <div class="prog"><i id="progFill"></i></div>
+    <div class="count" id="count"></div>
+  </div>
+  <article class="qcard" id="qcard"></article>
+  <div class="pager">
+    <button class="btn ghost" id="prevBtn" type="button">السابق</button>
+    <button class="btn" id="nextBtn" type="button">التالي</button>
+  </div>
+  <div class="nav-title">خريطة الأسئلة</div>
+  <div class="nav" id="nav"></div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hidden">
+  <div class="score-card">
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface-2)" stroke-width="11"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="var(--primary)" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.1s ease"/></svg>
+      <div class="c"><b id="ringNum"></b><span>من ٦٥</span></div>
+    </div>
+    <div>
+      <h2 id="verdict"></h2>
+      <p id="verdictSub"></p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <div class="honors" id="honors"></div>
+
+  <div id="essayReview"></div>
+
+  <div class="review-head">
+    <h2>مراجعة الإجابات</h2>
+    <div class="seg" role="group" aria-label="تصفية">
+      <button type="button" data-f="all" aria-pressed="true">الكل</button>
+      <button type="button" data-f="bad" aria-pressed="false">الأخطاء فقط</button>
+    </div>
+  </div>
+  <div id="review"></div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+    <button class="btn" id="retryBtn" type="button">محاولة جديدة</button>
+  </div>
+</section>
+
+<div class="foot">امتحان تدريبي مبني على ملف «مراجعة وأسئلة مادة التاريخ — الصف الثاني الثانوي»</div>
+</div>
+
+<div class="overlay hidden" id="confirm">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <h3 id="cTitle">تسليم الامتحان؟</h3>
+    <p id="cText"></p>
+    <div class="row">
+      <button class="btn" id="cYes" type="button">تسليم الآن</button>
+      <button class="btn ghost" id="cNo" type="button">العودة للأسئلة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = [["ما العامل الأبرز الذي ساعد على ظهور دول مستقلة في مصر مثل الطولونية والإخشيدية؟", ["ضعف السلطة المركزية في بغداد", "زيادة نفوذ المدن التجارية", "تراجع أهمية مصر الزراعية", "انتهاء دور الولاة المحليين"], 0], ["يمكن وصف التحول السياسي الأكبر لمصر في العصر الوسيط بأنه انتقالها من:", ["دولة مستقلة إلى ولاية", "ولاية تابعة إلى مركز قيادي", "مركز قيادي إلى إقليم هامشي", "حكم محلي إلى تبعية كاملة"], 1], ["ما وجه الاختلاف الأساسي بين الدولة الطولونية والدولة الفاطمية في علاقتها بالخلافة العباسية؟", ["كلتاهما اعترفتا بسيادة العباسيين", "كلتاهما نقلتا الخلافة إلى مصر", "الطولونية استقلت فعليًا والفاطمية أقامت خلافة مستقلة", "الفاطمية ظلت ولاية تابعة لبغداد"], 2], ["ارتبطت المكانة القيادية لمصر في العصرين الأيوبي والمملوكي أساسًا بدورها في:", ["توسيع التجارة البحرية فقط", "نشر اللغات الأجنبية", "إدارة طرق الحج وحدها", "مواجهة الأخطار الخارجية وحماية العالم الإسلامي"], 3], ["من العوامل التي زادت اهتمام الدولة العثمانية بالسيطرة على مصر:", ["أهميتها في دعم الخزينة العثمانية", "بعدها عن طرق التجارة", "ضعف مواردها الزراعية", "انعدام قيمتها الاستراتيجية"], 0], ["أدى انتشار اللغة العربية في المجتمع المصري بعد الفتح الإسلامي إلى:", ["اختفاء النشاط العلمي", "حدوث تحول ثقافي واسع", "انتهاء استخدام الكتابة", "ضعف التواصل بين الأقاليم"], 1], ["بدأت السجلات الإدارية في مصر تُكتب باللغة العربية في عصر الخلافة:", ["الراشدة", "العباسية", "الأموية", "الفاطمية"], 2], ["يمكن تحليل دور العلماء في مصر خلال العصر الوسيط باعتبارهم:", ["قادة الجيوش في المقام الأول", "فئة بعيدة عن المجتمع", "مسؤولين عن التجارة الخارجية", "حلقة وصل ذات تأثير علمي واجتماعي"], 3], ["انطلقت البدايات الأولى للمراكز التعليمية والثقافية في مصر الإسلامية من:", ["جامع عمرو بن العاص", "الجامع الأموي", "جامع أحمد بن طولون", "الجامع الأزهر"], 0], ["الفئة الأقرب إلى تولي المهام القضائية في المجتمع الإسلامي الوسيط هي:", ["الجنود والضباط", "العلماء والفقهاء", "التجار والمؤرخون", "الولاة والصناع"], 1], ["أي مما يأتي لا يُعد من الآثار المباشرة لتأسيس العواصم الإسلامية في مصر؟", ["تنظيم شؤون الحكم", "تنشيط الأسواق والتبادل", "دمج الأجانب تلقائيًا مع العنصر العربي", "ظهور مجتمعات حضرية جديدة"], 2], ["ما الدرس الأبرز المستفاد من مقاومة المصريين للهكسوس ومواجهة الحملات الصليبية؟", ["تغيير النظم السياسية باستمرار", "الاعتماد على قوى خارجية", "إنشاء عواصم متعددة دائمًا", "استثمار مقومات الدولة لمواجهة التحديات"], 3], ["ما النتيجة الأوضح لتعريب الحياة الإدارية والثقافية في مصر؟", ["اتساع استخدام العربية في شؤون المجتمع", "انقطاع الصلة بين مصر والعالم الإسلامي", "تراجع دور المؤسسات التعليمية", "اختفاء المدن القديمة تمامًا"], 0], ["أسهمت الهجرات العربية الوافدة إلى مصر في:", ["تقليل التواصل بين السكان", "إعادة تشكيل ملامح المجتمع المصري", "إنهاء التنوع في الأنشطة الاقتصادية", "إضعاف انتشار اللغة العربية"], 1], ["وُصف دور العلماء في الحكم خلال العصر الوسيط بأنه غير مباشر لأنهم:", ["كانوا يتولون قيادة كل الجيوش", "كانوا يفرضون الضرائب بأنفسهم", "أثروا في المجتمع والسلطة بالعلم والفتوى", "كانوا يديرون الأسواق بدل التجار"], 2], ["أهم ما يميز الجامع الأزهر في تاريخ مصر الإسلامية أنه:", ["المؤسسة الوحيدة في مصر", "أول مسجد بُني في مصر", "مركز الحكم للدولة الطولونية", "من أبرز المؤسسات التعليمية في تاريخ مصر"], 3], ["تُعد حركة التأليف والترجمة مهمة في مصر الإسلامية لأنها:", ["أسهمت في نقل المعارف وتنشيط الحياة العلمية", "أوقفت التواصل مع الثقافات الأخرى", "اقتصرت على تسجيل الضرائب", "حلّت محل جميع المؤسسات التعليمية"], 0], ["أي مجموعة تمثل شواهد على النهضة العلمية في مصر الإسلامية؟", ["الأسواق والخانات ومقياس النيل", "الأزهر وحركة التأليف والترجمة", "الأسوار والثكنات العسكرية فقط", "الموانئ وطرق القوافل وحدها"], 1], ["يدل إنشاء الفسطاط والعسكر والقطائع والقاهرة على تطور:", ["الزراعة في الريف وحدها", "الحدود السياسية الخارجية", "العمران والتنظيم الحضري", "النظم اللغوية والإدارية فقط"], 2], ["كانت مدينة القطائع مقرًا لحكم الدولة:", ["الفاطمية", "الأيوبية", "المملوكية", "الطولونية"], 3], ["من أبرز الاعتبارات التي رجحت اختيار الفسطاط عاصمة بدلًا من الإسكندرية:", ["الابتعاد عن التهديدات البحرية", "القرب من الحدود الغربية", "التحكم في طرق المحيط الهندي", "الابتعاد عن نهر النيل"], 0], ["يعكس اشتراط عمر بن الخطاب عدم وجود فاصل مائي بين مركز الخلافة والوالي في مصر اهتمامًا بـ:", ["التوسع العمراني", "المتطلبات الأمنية والعسكرية", "تنشيط الصناعات الحرفية", "الروابط الثقافية فقط"], 1], ["يرتبط ازدهار مصر اقتصاديًا في العصر الوسيط أساسًا بـ:", ["انعزالها عن بقية الأقاليم", "اعتمادها على المعونات الخارجية", "موقعها الجغرافي وكثرة مواردها", "توقف التجارة في أسواقها"], 2], ["وصف القاهرة بأنها مجمع للتجار والعلماء والناس من الأقطار يدل على اجتماع:", ["القوة البحرية والزراعة", "الاستقلال والعزلة", "الجيش والصناعة فقط", "المركزية السياسية والجاذبية الحضارية"], 3], ["يعكس إنشاء مقياس النيل قدرة الإدارة السياسية على:", ["التخطيط لضبط الإنتاج الزراعي", "إلغاء الاعتماد على الزراعة", "تحويل التجارة إلى نشاط ثانوي", "إيقاف استخدام الموارد المائية"], 0], ["يشير تداول الذهب والفضة في أسواق القاهرة إلى:", ["استمرار المقايضة وحدها", "استخدام العملات في المعاملات التجارية", "اقتصار التجارة على السلع الزراعية", "غياب النشاط المالي"], 1], ["استمرار أهمية نهر النيل في الزراعة المصرية يؤكد أن الموارد الطبيعية:", ["تفقد قيمتها مع مرور الزمن", "ترتبط بالاقتصاد الخارجي فقط", "تؤدي دورًا في استقرار الدولة", "تمنع قيام الأنشطة التجارية"], 2], ["يجمع بين بناء أواريس والفسطاط والقطائع أنها خدمت في المقام الأول:", ["الأغراض الدينية فقط", "توسيع الرقعة الزراعية", "إنشاء مراكز للترجمة", "أغراضًا سياسية وعسكرية"], 3], ["تعكس فلسفة تخطيط المدينة الإسلامية التكامل بين:", ["المتطلبات الدينية والإدارية والاقتصادية والأمنية", "الزراعة والصناعة دون الإدارة", "السكن والتجارة دون الخدمات", "التحصين العسكري دون العمران"], 0], ["إذا تراجعت قدرة الصناعات التقليدية على الإنتاج، فالنتيجة الأقرب أولًا هي:", ["زيادة حركة الأسواق", "تراجع تداول السلع في الأسواق", "ارتفاع كفاءة الإدارة المحلية", "توسع المؤسسات التعليمية"], 1], ["يدل إرسال القمح من مصر إلى الحجاز في عام الرمادة على:", ["استقلال مصر الكامل عن الخلافة", "اعتماد الحجاز على التجارة البحرية", "مساهمة مصر في الأمن الغذائي", "ضعف الزراعة في مصر"], 2], ["يشير إرسال المؤن من مصر إلى الحجاز إلى اندماج مصر في:", ["نظام تجاري محلي محدود", "علاقات منفصلة عن الخلافة", "نظام زراعي بلا إدارة", "نظام إداري واقتصادي واسع"], 3], ["تشابه الهدف من إنشاء مدينتي العسكر والقطائع في أنهما كانتا:", ["مراكز عمرانية للإدارة والحكم", "عاصمتين للخلافة العباسية", "موانئ لمواجهة البيزنطيين", "مراكز زراعية بعيدة عن المدن"], 0], ["يدل تتابع التوسع العمراني من الفسطاط إلى العسكر ثم القطائع فالقاهرة على:", ["انخفاض النشاط الاقتصادي باستمرار", "ارتباط التطور الحضاري بالتغيرات السياسية", "اختفاء دور الدولة في التخطيط", "ثبات شكل العاصمة عبر العصور"], 1], ["أحدث اتخاذ القاهرة مقرًا للخلافة الفاطمية تحولًا تمثل في:", ["عودة التبعية للعباسيين", "انحصار دور مصر في التعليم", "تحول مصر إلى مقر لخلافة تصنع قرارها", "فقدان السيطرة على الأقاليم المجاورة"], 2], ["كان ازدهار القاهرة دليلًا على قوة الدولة لأنه جمع بين:", ["التحصين العسكري فقط", "كثرة المباني دون نشاط", "الزراعة دون التجارة", "الإدارة والتجارة والعلم ومظاهر الحضارة"], 3], ["كان من المتوقع أن يؤدي غياب الأسواق والخانات في مصر الإسلامية إلى:", ["ضعف حركة التجارة وتبادل السلع", "زيادة النشاط التجاري تلقائيًا", "نمو المراكز التعليمية وحدها", "تراجع أهمية موقع مصر فقط"], 0], ["ساعد موقع مصر الجغرافي على تعزيز دورها الإقليمي لأنها:", ["أصبحت بعيدة عن طرق الاتصال", "مثلت حلقة وصل بين القارات", "فقدت اتصالها بالبحار", "اعتمدت على الزراعة وحدها"], 1], ["يشمل مفهوم الحيز الجغرافي للدولة:", ["اليابس فقط", "المياه الإقليمية فقط", "اليابس والمياه الإقليمية والمجال الجوي", "الحدود غير المعترف بها فقط"], 2], ["أي العبارات الآتية لا تعبر عن مفهوم الحيز الجغرافي للدولة؟", ["تمارس الدولة سيادتها على مكوناته", "يضم اليابس والمياه الإقليمية", "يُعد من أركان الدولة الأساسية", "يتضمن حدودًا سياسية غير معترف بها"], 3], ["يُظهر موقع مصر بوصفها دولة نهرية وبرية أثرًا مهمًا هو أنها أصبحت:", ["حلقة وصل بين القارات", "منغلقة على ذاتها", "معتمدة على الزراعة فقط", "فاقدة للسيادة البحرية"], 0], ["ترتب على هزيمة كليوباترا السابعة في معركة أكتيوم البحرية:", ["استقلال مصر عن روما", "تحول مصر إلى ولاية رومانية", "عودة الحكم الفارسي", "ازدهار استقلال مصر السياسي"], 1], ["اتضح للمصريين من مجيء الحملة الفرنسية عام 1798:", ["قوة الإدارة المحلية المصرية", "تفوق المؤسسات العلمية المحلية", "مدى التفاوت الحضاري بين الشرق والغرب", "ضعف القوة العسكرية الفرنسية"], 2], ["وفق الرؤية الواردة في المراجعة، اتسمت إصلاحات محمد علي بأنها:", ["عشوائية ومحدودة", "موجهة لخدمة العثمانيين فقط", "امتداد مباشر لخطط الدولة العثمانية", "متكاملة وشملت قطاعات متعددة"], 3], ["يربط توماس هوبز بين تجنب الفوضى في المجتمع ووجود:", ["السلطة الحاكمة", "الحيز الجغرافي", "المجتمع المدني وحده", "الثروة الاقتصادية"], 0], ["يشير وجود حاكم آسيوي في أواريس وآخر نوبي في كوش وفق لوحة الملك كامس إلى:", ["اكتمال الوحدة السياسية", "فقدان الدولة المصرية لمفهوم السيادة", "اختفاء التحديات الخارجية", "اتحاد جميع الأقاليم تحت حكم واحد"], 1], ["العامل الذي جعل الشعب المصري كتلة صلبة على مر العصور، وفق المراجعة، هو:", ["اتساع المساحة الجغرافية", "وفرة الموارد الطبيعية", "وجود تجانس سكاني", "قوة الحكومات المركزية وحدها"], 2], ["الفترة التي حافظت فيها مصر على الصناعة الوطنية والتحكم في اقتصادها، وفق السؤال الوارد بالمراجعة، هي:", ["النصف الثاني من القرن التاسع عشر", "النصف الأول من القرن الثامن عشر", "النصف الثاني من القرن الثامن عشر", "النصف الأول من القرن التاسع عشر"], 3], ["مثلت قناة السويس بالنسبة للاحتلال البريطاني عامل حسم لأنها ساعدت على:", ["ربط المستعمرات اقتصاديًا وسياسيًا", "إلغاء طرق التجارة الدولية", "إنعاش الخزينة المصرية فقط", "السيطرة على الزراعة المصرية"], 0], ["تُفهم العلاقة بين التجارة ومكانة مصر في العصر الإسلامي على أن النشاط التجاري:", ["كان محصورًا في مدينة واحدة", "لم يرتبط بموقع مصر", "اقتصر على تبادل المنتجات الزراعية", "عزز اتصال مصر بالأقاليم ورفع مكانتها"], 3], ["كان إنشاء عاصمة جديدة في مصر الإسلامية يرتبط غالبًا بـ:", ["تغير السلطة الحاكمة ومتطلبات الإدارة", "توقف النشاط العمراني", "إلغاء دور الجيش في الدولة", "الاستغناء عن الأسواق والخدمات"], 0], ["أي استنتاج أدق من انتقال مركز الحكم من الفسطاط إلى عواصم لاحقة؟", ["لم تتغير احتياجات الدولة", "تأثر العمران بتطور السلطة السياسية", "انتهى دور مصر الإقليمي", "كانت المدن الجديدة بلا وظيفة إدارية"], 1], ["تكمن أهمية العلماء والفقهاء في المجتمع الوسيط في الجمع بين:", ["القيادة العسكرية والتوسع البحري", "إدارة الأسواق وجمع الضرائب", "التعليم والتوجيه والتأثير الاجتماعي", "تأسيس العواصم وإدارة الجيوش"], 2], ["أي العبارات تعبر بدقة عن طبيعة الاستقلال الطولوني مقارنة بالفاطمي؟", ["الطولونية أسست خلافة مستقلة عن العباسيين", "الفاطمية اعترفت بالخطبة للعباسيين", "كلتاهما بقيتا ولايتين تابعتين", "الطولونية تمتعت باستقلال فعلي مع بقاء صلة اسمية، والفاطمية أقامت خلافة مستقلة"], 3], ["إذا لم تنتشر اللغة العربية في مصر، فأي جانب كان سيتأثر بصورة مباشرة؟", ["توحيد جانب مهم من الحياة الثقافية والإدارية", "توقف جريان نهر النيل", "اختفاء الموقع الجغرافي لمصر", "انتهاء النشاط الزراعي"], 0], ["ما العلاقة الأوضح بين نهر النيل والاستقرار في مصر؟", ["قلل من أهمية الزراعة", "وفر أساسًا مائيًا ساعد على استقرار الإنتاج", "منع نشأة المدن", "جعل الاقتصاد معتمدًا على الخارج"], 1], ["يدل وجود أسواق وخانات نشطة في المدن الإسلامية على:", ["انحصار النشاط في المجال الديني", "تراجع حركة انتقال السلع", "وجود بنية تخدم التجارة والتبادل", "غياب التخصص في الأنشطة الاقتصادية"], 2], ["أي من الآتي يُعد دليلًا على دور مصر في حماية العالم الإسلامي خلال العصر الوسيط؟", ["توقفها عن المشاركة في الصراعات", "انفصالها عن الأقاليم المجاورة", "اقتصار دورها على التجارة", "تصديها للأخطار الخارجية في العصرين الأيوبي والمملوكي"], 3], ["تكشف الوثيقة التي تحدثت عن قطع الخطبة للعباسيين عند دخول المعز القاهرة عن:", ["قيام مركز خلافة فاطمي مستقل في مصر", "استمرار تبعية مصر السياسية لبغداد", "انتقال الحكم إلى الدولة الطولونية", "تراجع مكانة القاهرة السياسية"], 0], ["عند تقييم أثر تأسيس الفسطاط، فإن أبرز ما يميز موقعها هو ارتباطه بـ:", ["العزلة عن طرق الاتصال", "الاعتبارات الدفاعية وسهولة إدارة البلاد", "البعد عن نهر النيل", "الاعتماد على التجارة البحرية فقط"], 1], ["أي نتيجة ترتبط مباشرة بازدهار حركة التأليف والترجمة؟", ["تراجع المؤسسات التعليمية", "توقف انتقال المعارف", "اتساع تداول المعارف وتراكمها", "انحصار العلم في الإدارة العسكرية"], 2], ["من خلال وصف القاهرة بأنها مجمع للعلماء والتجار، يمكن استنتاج أنها كانت:", ["مدينة عسكرية مغلقة", "مركزًا زراعيًا محدودًا", "عاصمة بلا تأثير خارج حدودها", "مركزًا سياسيًا وحضاريًا متصلًا بالعالم الإسلامي"], 3], ["أي العوامل التالية كان أكثر اتصالًا بأهمية مصر في تموين الحجاز بالقمح؟", ["وفرة الإنتاج الزراعي وإمكان تنظيم نقله", "انعدام التجارة بين الأقاليم", "ضعف الصلة الإدارية بالخلافة", "اعتماد مصر على الواردات الغذائية"], 0], ["المقصود بالسيادة الداخلية للدولة هو:", ["اعتراف الدول الأخرى بحدودها", "سلطتها على شؤونها وأفرادها داخل الإقليم", "تحكمها في طرق التجارة العالمية", "إدارتها لشؤون الدول المجاورة"], 1], ["المقصود بالسيادة الخارجية هو:", ["إدارة المحاكم داخل الدولة", "تنظيم الأسواق المحلية", "استقلال قرار الدولة عن الخضوع لقوة خارجية", "توزيع الموارد بين الأقاليم"], 2]];
+const essayData = ["حلّل كيف تحولت مصر من ولاية تابعة إلى مركز قيادي في العالم الإسلامي، مستشهدًا بأمثلة من العصرين الطولوني والفاطمي، ثم العصرين الأيوبي والمملوكي.", "وضّح كيف عبّرت العواصم الإسلامية في مصر، من الفسطاط إلى القاهرة، عن التحولات السياسية والعمرانية والاقتصادية التي شهدتها البلاد.", "ناقش أثر الموقع الجغرافي ونهر النيل في دعم الاستقرار الاقتصادي وتعزيز المكانة الإقليمية لمصر عبر العصور، مستعينًا بما ورد في المراجعة."];
+
+const TOTAL = data.length, STEPS = TOTAL + essayData.length, DURATION = 30 * 60 * 1000;
+const letters = ['أ','ب','ج','د'];
+const $ = id => document.getElementById(id);
+const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let answers, essays, cur, endAt, tick, done, student, startedAt;
+
+function show(id){ ['start','exam','result'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0,0); }
+
+function resetState(){
+  answers = new Array(TOTAL).fill(-1); essays = ['','','']; cur = 0; done = false;
+  clearInterval(tick);
+}
+resetState();
+
+/* ---------- start ---------- */
+$('startBtn').addEventListener('click', () => {
+  const name = $('student').value.trim(), grade = $('grade').value.trim();
+  if (!name || !grade){ $('startErr').textContent = 'اكتب الاسم والصف قبل البدء.'; (!name ? $('student') : $('grade')).focus(); return; }
+  $('startErr').textContent = '';
+  student = { name, grade, school: $('school').value.trim(), cls: $('classroom').value.trim() };
+  $('who').innerHTML = '<b>' + esc(name) + '</b> · ' + esc(grade);
+  resetState();
+  startedAt = Date.now(); endAt = startedAt + DURATION;
+  buildNav(); render(); updateTimer();
+  tick = setInterval(updateTimer, 250);
+  show('exam');
+});
+
+/* ---------- timer ---------- */
+function updateTimer(){
+  const rem = Math.max(0, endAt - Date.now());
+  const s = Math.ceil(rem / 1000), mm = String(Math.floor(s / 60)).padStart(2,'0'), ss = String(s % 60).padStart(2,'0');
+  const t = $('timer'); t.textContent = mm + ':' + ss;
+  t.classList.toggle('warn', rem <= 5*60000 && rem > 60000);
+  t.classList.toggle('crit', rem <= 60000);
+  if (rem === 0 && !done) finish(true);
+}
+
+/* ---------- exam rendering ---------- */
+function buildNav(){
+  const nav = $('nav'); nav.innerHTML = '';
+  for (let i = 0; i < STEPS; i++){
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = i < TOTAL ? ar(i + 1) : 'م' + ar(i - TOTAL + 1);
+    b.setAttribute('aria-label', i < TOTAL ? 'سؤال ' + ar(i+1) : 'سؤال مقالي ' + ar(i-TOTAL+1));
+    if (i >= TOTAL) b.classList.add('essay');
+    b.addEventListener('click', () => { cur = i; render(); });
+    nav.appendChild(b);
+  }
+}
+function refreshNav(){
+  [...$('nav').children].forEach((b, i) => {
+    const filled = i < TOTAL ? answers[i] >= 0 : essays[i - TOTAL].trim().length > 0;
+    b.classList.toggle('done', filled);
+    b.classList.toggle('cur', i === cur);
+  });
+  const n = answers.filter(a => a >= 0).length;
+  $('progFill').style.width = (n / TOTAL * 100) + '%';
+  $('count').textContent = 'أجبت عن ' + ar(n) + ' من ' + ar(TOTAL) + ' سؤال اختياري';
+}
+function render(){
+  const card = $('qcard');
+  if (cur < TOTAL){
+    const q = data[cur];
+    card.innerHTML =
+      '<div class="qmeta"><span class="pill">السؤال ' + ar(cur + 1) + ' من ' + ar(TOTAL) + '</span><span>اختر إجابة واحدة</span></div>' +
+      '<h2 class="qtext">' + esc(q[0]) + '</h2><div class="opts" role="radiogroup">' +
+      q[1].map((o, j) => '<label class="opt"><input type="radio" name="opt" value="' + j + '"' + (answers[cur] === j ? ' checked' : '') + '><span class="l">' + letters[j] + '</span><span class="t">' + esc(o) + '</span></label>').join('') + '</div>';
+    card.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { answers[cur] = Number(inp.value); refreshNav(); }));
+  } else {
+    const k = cur - TOTAL;
+    card.innerHTML =
+      '<div class="qmeta"><span class="pill">سؤال مقالي ' + ar(k + 1) + ' من ' + ar(essayData.length) + '</span><span>تُصحَّح بمقارنتها بالحل النموذجي</span></div>' +
+      '<h2 class="qtext">' + esc(essayData[k]) + '</h2>' +
+      '<textarea class="essay-box" id="essayBox" placeholder="اكتب إجابتك هنا..."></textarea>';
+    const box = $('essayBox'); box.value = essays[k];
+    box.addEventListener('input', () => { essays[k] = box.value; refreshNav(); });
+  }
+  $('prevBtn').disabled = cur === 0;
+  const last = cur === STEPS - 1;
+  $('nextBtn').textContent = last ? 'تسليم الامتحان' : 'التالي';
+  refreshNav();
+  const top = $('exam').querySelector('.bar').getBoundingClientRect().bottom;
+  if (window.scrollY > 0 || top < 0) window.scrollTo({ top: 0 });
+}
+$('prevBtn').addEventListener('click', () => { if (cur > 0){ cur--; render(); } });
+$('nextBtn').addEventListener('click', () => { if (cur < STEPS - 1){ cur++; render(); } else askFinish(); });
+$('finishBtn').addEventListener('click', askFinish);
+
+function askFinish(){
+  const left = answers.filter(a => a < 0).length;
+  $('cText').textContent = left ? 'لديك ' + ar(left) + ' سؤال اختياري بلا إجابة. بعد التسليم لا يمكن تعديل الإجابات.' : 'أجبت عن كل الأسئلة الاختيارية. بعد التسليم لا يمكن تعديل الإجابات.';
+  $('confirm').classList.remove('hidden'); $('cYes').focus();
+}
+$('cNo').addEventListener('click', () => $('confirm').classList.add('hidden'));
+$('cYes').addEventListener('click', () => { $('confirm').classList.add('hidden'); finish(false); });
+
+/* ---------- essay model answers + grading ---------- */
+const essayModel = [
+  { model: "في بداية الفتح الإسلامي كانت مصر ولاية يحكمها ولاة تعينهم الخلافة. ومع ضعف السلطة المركزية العباسية في بغداد ظهرت دول مستقلة، فأقام أحمد بن طولون الدولة الطولونية واستقل بمصر فعليًا مع بقاء صلة اسمية بالعباسيين، ثم قامت الدولة الإخشيدية. وفي العصر الفاطمي صارت مصر مقر خلافة مستقلة تصنع قرارها؛ فعندما دخل المعز القاهرة قُطعت الخطبة للعباسيين. وفي العصرين الأيوبي والمملوكي تصدت مصر للأخطار الخارجية: فواجه صلاح الدين الصليبيين، وهزم المماليك المغول في عين جالوت، فأصبحت مصر حامية للعالم الإسلامي ومركز قيادته، معتمدة على موقعها وثرواتها ومؤسساتها العلمية كالأزهر.",
+    concepts: [
+      { label: "ضعف الخلافة العباسية في بغداد وظهور ولاة أقوياء", keys: ["ضعف الخلافه","ضعف السلطه","ضعف العباس","بغداد","ضعف الدوله العباسيه"] },
+      { label: "الدولة الطولونية: استقلال فعلي مع صلة اسمية بالعباسيين", keys: ["طولون","استقلال"] },
+      { label: "الدولة الفاطمية: خلافة مستقلة في القاهرة وقطع الخطبة للعباسيين", keys: ["فاطم","المعز","قطع الخطبه","خلافه مستقله"] },
+      { label: "الأيوبيون وصلاح الدين: مواجهة الصليبيين", keys: ["ايوب","صلاح الدين","صليب","حطين"] },
+      { label: "المماليك: هزيمة المغول في عين جالوت", keys: ["مملوك","مغول","تتار","عين جالوت","قطز","بيبرس"] },
+      { label: "مقومات مصر: الموقع والموارد والأزهر والمكانة العلمية والاقتصادية", keys: ["موقع","موارد","ازهر","تجاره","زراع","مكانه"] }
+    ] },
+  { model: "عبّرت العواصم الإسلامية في مصر عن تحولات السلطة والعمران والاقتصاد. بنى عمرو بن العاص الفسطاط قرب النيل والحصن، وبعيدًا عن البحر وتهديدات البيزنطيين، لاعتبارات دفاعية ولضمان الاتصال بالخلافة دون فاصل مائي، فكانت أول عاصمة إسلامية. ثم أنشأ العباسيون العسكر مقرًا للولاة والجند، وأسس أحمد بن طولون القطائع تعبيرًا عن استقلاله وقوة دولته. وفي العصر الفاطمي بنى جوهر الصقلي القاهرة لتكون مقرًا للخلافة الفاطمية، فازدهرت بالأسواق والخانات والتجارة والأزهر واجتمع فيها العلماء والتجار. فكل عاصمة جديدة ارتبطت بتغير السلطة الحاكمة، وصحبها توسع عمراني وتنظيم للمدينة ونشاط اقتصادي أوسع.",
+    concepts: [
+      { label: "الفسطاط: بناها عمرو بن العاص كأول عاصمة إسلامية", keys: ["فسطاط","عمرو بن العاص"] },
+      { label: "أسباب اختيار موقعها: الدفاع والأمن وعدم وجود فاصل مائي مع الخلافة", keys: ["دفاع","امني","الامن","فاصل مائي","تهديد","البحر"] },
+      { label: "العسكر: مقر الولاة في العصر العباسي", keys: ["عسكر","عباس"] },
+      { label: "القطائع: بناها أحمد بن طولون تعبيرًا عن الاستقلال", keys: ["قطائع","طولون"] },
+      { label: "القاهرة: بناها جوهر الصقلي مقرًا للخلافة الفاطمية", keys: ["قاهر","جوهر","فاطم"] },
+      { label: "ارتباط كل عاصمة بتغير السلطة السياسية الحاكمة", keys: ["تغير السلطه","تغير الحكم","تغير الدوله","السلطه الحاكمه","الحكام","الحاكم","سياسي"] },
+      { label: "التحولات العمرانية والاقتصادية: الأسواق والخانات والتجارة وتنظيم المدينة", keys: ["اسواق","خانات","تجار","عمران","تخطيط","تنظيم"] }
+    ] },
+  { model: "يجمع موقع مصر بين اليابس والماء؛ فهي حلقة وصل بين آسيا وأفريقيا وأوروبا، وتطل على البحرين المتوسط والأحمر، فمرت بها طرق التجارة والقوافل ونشطت الموانئ والأسواق. وأتاح نهر النيل الزراعة واستقرار الإنتاج، وأُنشئ مقياس النيل لمتابعة الفيضان وتنظيم الري وضبط الخراج. ووفرة القمح مكّنت مصر من إرسال المؤن إلى الحجاز في عام الرمادة، فأسهمت في الأمن الغذائي للدولة. وأدى ذلك إلى استقرار اقتصادي وتجانس سكاني، وتعززت مكانتها الإقليمية فصارت مركزًا سياسيًا وحضاريًا وحامية للعالم الإسلامي، وظهرت أهميتها في العصر الحديث بقناة السويس.",
+    concepts: [
+      { label: "موقع مصر حلقة وصل بين القارات (آسيا وأفريقيا وأوروبا)", keys: ["حلقه وصل","بين القارات","اسيا","افريقيا","قارات"] },
+      { label: "الإطلال على البحرين المتوسط والأحمر وأهمية الطرق والموانئ التجارية", keys: ["متوسط","احمر","طرق التجار","طرق القوافل","موانئ"] },
+      { label: "النيل أساس الزراعة وإنتاج الغذاء", keys: ["زراع","قمح","الانتاج الزراعي","غذاء","محاصيل"] },
+      { label: "مقياس النيل وتنظيم الري والفيضان", keys: ["مقياس النيل","فيضان","الري"] },
+      { label: "الأمن الغذائي: إرسال القمح إلى الحجاز في عام الرمادة", keys: ["رماده","حجاز","الامن الغذائي","تموين"] },
+      { label: "الاستقرار الاقتصادي: وفرة الموارد وازدهار الأسواق والتجارة", keys: ["استقرار","ازدهار","موارد","اسواق","تجار"] },
+      { label: "تعزيز المكانة الإقليمية ودور مصر في العالم الإسلامي", keys: ["مكانه","دور اقليمي","الدور الاقليمي","حمايه","مركز","قياد"] }
+    ] }
+];
+const norm = s => String(s).replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^ء-ي0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+function gradeEssay(i){
+  const txt = norm(essays[i]), words = txt ? txt.split(' ').length : 0;
+  const hits = essayModel[i].concepts.map(c => c.keys.some(k => txt.includes(norm(k))));
+  const n = hits.filter(Boolean).length, ratio = n / hits.length;
+  let status = 'bad';
+  if (words >= 20 && ratio >= 0.45) status = 'ok';
+  else if (words >= 12 && ratio >= 0.25) status = 'part';
+  return { hits, n, ratio, words, status };
+}
+
+function essayReview(){
+  const labels = { ok: 'إجابة صحيحة', part: 'قريبة من الحل', bad: 'غير صحيحة' };
+  let ok = 0;
+  let h = '<h2 class="sec-title">تصحيح الأسئلة المقالية</h2><p class="sec-note">تُعد الإجابة صحيحة إذا غطّت معظم الأفكار الرئيسية في الحل النموذجي بصياغتك أنت.</p>';
+  essayData.forEach((q, i) => {
+    const g = gradeEssay(i);
+    if (g.status === 'ok') ok++;
+    const short = !essays[i].trim() ? 'لم تكتب إجابة.' : (g.words < 12 ? 'الإجابة قصيرة جدًا، اشرح أكثر واذكر أمثلة.' : '');
+    h += '<div class="eitem"><div class="ehead"><p class="eq">' + ar(i + 1) + '. ' + esc(q) + '</p><span class="badge ' + g.status + '">' + labels[g.status] + ' · ' + ar(g.n) + ' من ' + ar(g.hits.length) + ' أفكار</span></div>' +
+      (short ? '<p class="sec-note" style="margin-top:8px">' + short + '</p>' : '') +
+      '<ul class="chk">' + essayModel[i].concepts.map((c, k) => '<li class="' + (g.hits[k] ? '' : 'no') + '">' + esc(c.label) + '</li>').join('') + '</ul>' +
+      (essays[i].trim() ? '<details class="model"><summary>إجابتك</summary><div class="essay-ans">' + esc(essays[i]) + '</div></details>' : '') +
+      '<details class="model"' + (g.status === 'ok' ? '' : ' open') + '><summary>الحل النموذجي</summary><div class="model-text">' + esc(essayModel[i].model) + '</div></details></div>';
+  });
+  return { html: h, ok };
+}
+
+/* ---------- results ---------- */
+function finish(auto){
+  if (done) return;
+  done = true; clearInterval(tick);
+  $('confirm').classList.add('hidden');
+  const usedMs = Math.min(DURATION, Date.now() - startedAt);
+  let score = 0, wrong = 0, skipped = 0;
+  answers.forEach((a, i) => { if (a < 0) skipped++; else if (a === data[i][2]) score++; else wrong++; });
+  renderResult(score, wrong, skipped, usedMs, auto);
+  show('result');
+  requestAnimationFrame(() => setTimeout(() => { $('ringArc').style.strokeDashoffset = 326.7 * (1 - score / TOTAL); }, 80));
+}
+
+function tier(score){
+  if (score === TOTAL) return ['درجة كاملة، مبروك التفوق', 'أغلقت الامتحان بلا خطأ واحد. هذا إنجاز يستحق الدرع والوسام.'];
+  if (score > 60) return ['ممتاز، حصلت على الشهادة', 'تجاوزت حاجز الستين درجة. شهادتك جاهزة أدناه.'];
+  if (score >= 52) return ['جيد جدًا', 'تحتاج ' + ar(61 - score) + ' درجات إضافية للوصول إلى الشهادة.'];
+  if (score >= 39) return ['جيد', 'راجع الأسئلة الخاطئة أدناه ثم أعد المحاولة.'];
+  if (score >= 33) return ['ناجح', 'المستوى مقبول، لكن المراجعة ستفرق كثيرًا في المحاولة القادمة.'];
+  return ['تحتاج إلى مراجعة', 'ابدأ بمراجعة الإجابات الصحيحة أدناه ثم جرّب مرة أخرى.'];
+}
+
+function fmtDate(){ try { return new Date().toLocaleDateString('ar-EG', { year:'numeric', month:'long', day:'numeric' }); } catch(e){ return ''; } }
+
+function shieldSVG(name){
+  const len = name.length;
+  const fs = len <= 14 ? 30 : len <= 22 ? 24 : 19;
+  const fit = len > 26 ? ' textLength="206" lengthAdjust="spacingAndGlyphs"' : '';
+  const stars = [0,1,2,3,4].map(i => {
+    const x = 120 + i * 25;
+    return '<path transform="translate(' + x + ' 392)" d="M0-7 2 -2 7 0 2 2 0 7-2 2-7 0-2-2z" fill="#e8c35a"/>';
+  }).join('');
+  return '<svg viewBox="0 0 340 450" role="img" aria-label="درع التفوق ووسام الشرف باسم ' + esc(name) + '" xmlns="http://www.w3.org/2000/svg">' +
+  '<defs>' +
+    '<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd8f"/><stop offset=".5" stop-color="#c9962b"/><stop offset="1" stop-color="#8a6414"/></linearGradient>' +
+    '<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145d6b"/><stop offset="1" stop-color="#0a2f38"/></linearGradient>' +
+    '<linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3302c"/><stop offset="1" stop-color="#7d1d1b"/></linearGradient>' +
+    '<pattern id="pt" width="26" height="26" patternUnits="userSpaceOnUse"><g fill="none" stroke="#ffffff" stroke-opacity=".07"><rect x="6" y="6" width="14" height="14"/><rect x="6" y="6" width="14" height="14" transform="rotate(45 13 13)"/></g></pattern>' +
+  '</defs>' +
+  '<path d="M128 8h40l20 96h-44z" fill="url(#rb)"/><path d="M212 8h-40l-20 96h44z" fill="url(#rb)" opacity=".9"/>' +
+  '<path d="M170 138 L302 176 V282 C302 362 242 408 170 438 C98 408 38 362 38 282 V176 Z" fill="url(#gd)"/>' +
+  '<path d="M170 150 L291 185 V282 C291 354 237 396 170 424 C103 396 49 354 49 282 V185 Z" fill="url(#bl)"/>' +
+  '<path d="M170 150 L291 185 V282 C291 354 237 396 170 424 C103 396 49 354 49 282 V185 Z" fill="url(#pt)"/>' +
+  '<path d="M170 162 L280 193 V282 C280 348 232 386 170 412 C108 386 60 348 60 282 V193 Z" fill="none" stroke="#e8c35a" stroke-opacity=".55" stroke-width="1.2"/>' +
+  '<circle cx="170" cy="112" r="52" fill="url(#gd)"/><circle cx="170" cy="112" r="43" fill="#0d4f5c" stroke="#f6dd8f" stroke-width="2"/>' +
+  '<path transform="translate(170 112) scale(2.1)" d="M0-14 4-4 14-6 7 2 12 12 0 7-12 12-7 2-14-6-4-4z" fill="url(#gd)"/>' +
+  '<text x="170" y="214" text-anchor="middle" style="font-family:\'Reem Kufi\',Cairo,sans-serif;font-size:26px;font-weight:700" fill="#f6dd8f">درع التفوق</text>' +
+  '<text x="170" y="240" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:13px" fill="#b9d3d6">يُمنح إلى</text>' +
+  '<text x="170" y="282" text-anchor="middle" style="font-family:\'Amiri\',serif;font-size:' + fs + 'px;font-weight:700" fill="#ffffff"' + fit + '>' + esc(name) + '</text>' +
+  '<path d="M104 298h132" stroke="#e8c35a" stroke-opacity=".6"/>' +
+  '<text x="170" y="326" text-anchor="middle" style="font-family:\'Reem Kufi\',Cairo,sans-serif;font-size:20px;font-weight:700" fill="#f6dd8f">وسام الشرف</text>' +
+  '<text x="170" y="352" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:13px" fill="#d5e6e8">الدرجة الكاملة ' + ar(65) + ' / ' + ar(65) + '</text>' +
+  '<text x="170" y="372" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:11px" fill="#9fc0c4">' + fmtDate() + '</text>' +
+  stars + '</svg>';
+}
+
+function certHTML(name, score, usedMs){
+  const mins = Math.max(1, Math.round(usedMs / 60000));
+  const extra = [student.school, student.cls ? 'فصل ' + student.cls : ''].filter(Boolean).map(esc).join(' · ');
+  return '<div class="cert"><div class="cert-in"><div class="cert-in2">' +
+    '<svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#b8861f" stroke-width="2.4"><rect x="12" y="12" width="40" height="40"/><rect x="12" y="12" width="40" height="40" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="6" fill="#0d4f5c"/></svg>' +
+    '<div class="kicker">امتحان التاريخ الشامل</div>' +
+    '<h2>شهادة تقدير</h2>' +
+    '<p class="small">تشهد المنصة بأن الطالب / الطالبة</p>' +
+    '<div class="nm">' + esc(name) + '</div>' +
+    '<p class="small">' + esc(student.grade) + (extra ? ' · ' + extra : '') + '</p>' +
+    '<p class="body">قد اجتاز/ت امتحان التاريخ الشامل بتفوق، وأظهر/ت إلمامًا واضحًا بتاريخ مصر في العصر الإسلامي، وعواصمها، ومكانتها الجغرافية والحضارية.</p>' +
+    '<div class="row"><div>الدرجة<b>' + ar(score) + ' / ' + ar(TOTAL) + '</b></div><div>النسبة<b>' + ar(Math.round(score / TOTAL * 100)) + '٪</b></div><div>زمن الحل<b>' + ar(mins) + ' دقيقة</b></div><div>التاريخ<b>' + fmtDate() + '</b></div></div>' +
+    '<svg class="seal" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset="1" stop-color="#a97a1b"/></linearGradient></defs><circle cx="42" cy="42" r="38" fill="url(#sg)"/><circle cx="42" cy="42" r="31" fill="none" stroke="#fbf6e8" stroke-width="1.5" stroke-dasharray="3 3"/><path transform="translate(42 42) scale(1.5)" d="M0-14 4-4 14-6 7 2 12 12 0 7-12 12-7 2-14-6-4-4z" fill="#fbf6e8"/></svg>' +
+  '</div></div></div>';
+}
+
+function renderResult(score, wrong, skipped, usedMs, auto){
+  $('ringNum').textContent = ar(score);
+  const [v, sub] = tier(score);
+  $('verdict').textContent = v;
+  $('verdictSub').textContent = (auto ? 'انتهى الوقت وتم تسليم الامتحان تلقائيًا. ' : '') + sub;
+  $('stats').innerHTML =
+    '<span class="stat ok">صحيحة ' + ar(score) + '</span><span class="stat bad">خاطئة ' + ar(wrong) + '</span><span class="stat mid">متروكة ' + ar(skipped) + '</span>' +
+    '<span class="stat mid">الزمن ' + ar(Math.max(1, Math.round(usedMs / 60000))) + ' دقيقة</span>';
+
+  let h = '';
+  if (score === TOTAL){
+    h += '<div><h3 class="honor-title">درع التفوق ووسام الشرف</h3><div class="shield-stage">' + shieldSVG(student.name) + '<p class="cap">درع باسم ' + esc(student.name) + ' لأنك أغلقت الامتحان بالدرجة الكاملة</p></div></div>';
+  }
+  if (score > 60){
+    h += '<div><h3 class="honor-title">شهادة التقدير</h3>' + certHTML(student.name, score, usedMs) + '</div>';
+  }
+  $('honors').innerHTML = h;
+  $('honors').classList.toggle('hidden', !h);
+
+  const er = essayReview();
+  $('essayReview').innerHTML = er.html;
+  $('stats').insertAdjacentHTML('beforeend', '<span class="stat ' + (er.ok === essayData.length ? 'ok' : 'mid') + '">المقالي ' + ar(er.ok) + ' من ' + ar(essayData.length) + ' صحيحة</span>');
+  drawReview('all');
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === 'all' ? 'true' : 'false'));
+}
+
+function drawReview(filter){
+  let html = '';
+  data.forEach((q, i) => {
+    const a = answers[i], ok = a === q[2];
+    if (filter === 'bad' && ok) return;
+    html += '<div class="ritem ' + (ok ? 'ok' : 'bad') + '"><p class="q">' + ar(i + 1) + '. ' + esc(q[0]) + '</p>' +
+      (a < 0 ? '<p class="a r">لم تُجب عن هذا السؤال</p>' : ok ? '' : '<p class="a r">إجابتك: ' + letters[a] + '. ' + esc(q[1][a]) + '</p>') +
+      '<p class="a g">' + (ok ? 'إجابتك الصحيحة: ' : 'الإجابة الصحيحة: ') + letters[q[2]] + '. ' + esc(q[1][q[2]]) + '</p></div>';
+  });
+  if (filter === 'bad' && !html) html = '<div class="ritem ok"><p class="q">لا توجد أخطاء. كل إجاباتك صحيحة.</p></div>';
+  $('review').innerHTML = html;
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  drawReview(b.dataset.f);
+}));
+
+$('retryBtn').addEventListener('click', () => {
+  resetState(); $('ringArc').style.strokeDashoffset = 326.7; show('start');
+});
+</script>
+
+</body></html>
